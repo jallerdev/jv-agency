@@ -455,7 +455,11 @@ export default function DisenoPaginasWebCartagenaPage() {
           titular="compacto"
           variante="ciudad"
           idioma="es"
-          migas={[{ texto: "Diseño de páginas web en Cartagena" }]}
+          /* Forma corta en las migas, larga en el h1: «diseño web cartagena»
+             es la consulta con más impresiones y estaba en el puesto 10
+             mientras la larga iba en el 7-8, porque solo la decía el title
+             (Search Console, dic. 2026). */
+          migas={[{ texto: "Diseño web en Cartagena" }]}
           eyebrow="Cartagena de Indias · Bolívar"
           titulo={
             <>
@@ -580,7 +584,7 @@ export default function DisenoPaginasWebCartagenaPage() {
           <Reveal>
             <p className="jv-eyebrow text-brand">Precios</p>
             <h2 className="mt-4 text-balance text-[length:var(--text-display)]">
-              Lo que cuesta, sin que tengas que escribir para preguntar
+              Lo que cuesta el diseño web en Cartagena, sin escribir para preguntar
             </h2>
             <p className="mt-4 max-w-[62ch] leading-relaxed text-ink-soft">
               Precios de partida reales. De ahí para arriba según lo que necesites, y te lo digo

@@ -156,8 +156,13 @@ const ABIERTOS = [
  * Las otras ciudades, calculadas: cada página enlaza a las demás menos a sí
  * misma. Escritas a mano, la séptima ciudad habría dejado seis listas
  * desactualizadas y un enlace a sí misma en alguna.
+ *
+ * El rótulo es «Diseño web en <ciudad>» y no el nombre a secas: es el texto
+ * del enlace que recibe cada página de ciudad, y la forma corta es la que más
+ * se busca (Search Console, dic. 2026). Cartagena y Barranquilla ya enlazaban
+ * así; desde aquí llegaba solo «Cartagena».
  */
-const CIUDADES = INDICE.map((c) => ({ href: c.ruta, label: c.nombre }));
+const CIUDADES = INDICE.map((c) => ({ href: c.ruta, label: `Diseño web en ${c.nombre}` }));
 
 /**
  * Saca el número de un dato como «93,1 %» o «28.247» para poder contarlo.
@@ -253,7 +258,11 @@ export function PaginaCiudad({ ciudad }: { ciudad: Ciudad }) {
           titular="compacto"
           variante="ciudad"
           idioma="es"
-          migas={[{ texto: `Diseño de páginas web en ${ciudad.nombre}` }]}
+          /* Las migas llevan la forma corta y el h1 la larga, para que la
+             página diga las dos en texto visible. «Diseño web <ciudad>» trae
+             más impresiones y estaba un puesto o dos por debajo de la larga
+             porque solo aparecía en el title (Search Console, dic. 2026). */
+          migas={[{ texto: `Diseño web en ${ciudad.nombre}` }]}
           eyebrow={ciudad.badge}
           titulo={
             <>
@@ -351,7 +360,7 @@ export function PaginaCiudad({ ciudad }: { ciudad: Ciudad }) {
           <Reveal>
             <p className="jv-eyebrow text-brand">Precios</p>
             <h2 className="mt-4 text-balance text-[length:var(--text-display)]">
-              Lo que cobro, escrito
+              Lo que cobro por diseño web en {ciudad.nombre}, escrito
             </h2>
             <p className="mt-4 max-w-[62ch] leading-relaxed text-ink-soft">{ciudad.precioNota}</p>
           </Reveal>
