@@ -31,7 +31,7 @@ export function StructuredData() {
         taxID: BUSINESS.taxId,
         logo: {
           "@type": "ImageObject",
-          url: `${SITE_URL}/logo.png`,
+          url: `${SITE_URL}/logo-jv.png`,
         },
         image: `${SITE_URL}/og.png`,
         address: postalAddress,
