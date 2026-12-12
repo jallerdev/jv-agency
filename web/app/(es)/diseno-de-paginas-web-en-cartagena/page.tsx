@@ -272,8 +272,9 @@ const INDICE = [
  * lo que se construyó por iniciativa propia—, así que alguien que pase la
  * vista sin leer las etiquetas igual ve tres cosas distintas.
  *
- * La funeraria es CLIENTE y su sitio está en producción, pero no lleva enlace:
- * Luis autorizó nombrarla, no publicar su dirección. Al otro negocio
+ * La funeraria es CLIENTE, pero su trabajo sigue EN CONSTRUCCIÓN (12-dic-2026:
+ * todavía no tiene dominio), así que no se cuenta como entregado ni lleva
+ * enlace. Luis autorizó nombrarla. Al otro negocio
  * cartagenero NO lo autorizó, así que no aparece ni de pasada.
  */
 const TRABAJO = [
@@ -290,8 +291,8 @@ const TRABAJO = [
     nombre: "Funeraria San Francisco de Asís",
     categoria: "Cliente · Cartagena",
     cuerpo:
-      "Le entregué la página y el trabajo mensual de posicionamiento, apuntado a la búsqueda que de verdad importa en ese negocio: «funeraria en Cartagena». Es un sector donde nadie compara durante semanas — se busca una vez, con prisa y en el peor día, y se llama al primero que inspire confianza.",
-    estado: "produccion" as const,
+      "Le estoy haciendo la página y el posicionamiento, apuntado a la búsqueda que de verdad importa en ese negocio: «funeraria en Cartagena». Es un sector donde nadie compara durante semanas — se busca una vez, con prisa y en el peor día, y se llama al primero que inspire confianza.",
+    estado: "proceso" as const,
   },
   {
     nombre: "Fta. Elka Gómez",
@@ -313,7 +314,7 @@ const TRABAJO = [
   cuerpo: string;
   dominio?: string;
   url?: string;
-  estado: "produccion" | "estudio";
+  estado: "produccion" | "proceso" | "estudio";
 }[];
 
 const FAQS = [

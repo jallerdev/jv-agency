@@ -21,6 +21,8 @@ import type { Idioma } from "@/content/types";
  *   en producción  → filete continuo, punto naranja que late despacio, y el
  *                    marco entero es un enlace de verdad al dominio real.
  *   estudio        → filete discontinuo, sin punto, sin enlace.
+ *   proceso        → trabajo de un cliente real que todavía no está en línea:
+ *                    filete continuo, sin punto, sin enlace.
  *
  * Alguien que pase la vista sin leer las etiquetas igual ve dos cosas
  * distintas. Ese es el objetivo.
@@ -31,8 +33,11 @@ import type { Idioma } from "@/content/types";
  * 390px rompe la tarjeta si no se le deja partir.
  */
 
-const ESTADO: Record<"produccion" | "estudio", Record<Idioma, string>> = {
+type Estado = "produccion" | "proceso" | "estudio";
+
+const ESTADO: Record<Estado, Record<Idioma, string>> = {
   produccion: { es: "En producción", en: "In production" },
+  proceso: { es: "En construcción", en: "In progress" },
   estudio: { es: "Proyecto de estudio", en: "Studio project" },
 };
 
@@ -58,7 +63,7 @@ export function ProofCard({
   dominio?: string;
   /** La URL real. Sin ella, la tarjeta no enlaza aunque diga «en producción». */
   url?: string;
-  estado: "produccion" | "estudio";
+  estado: Estado;
   idioma: Idioma;
   /** Una tarjeta por rejilla puede pedir más aire. */
   destacada?: boolean;
